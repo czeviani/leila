@@ -95,12 +95,11 @@ USER_AGENT=Mozilla/5.0 (Windows NT 10.0; Win64; x64)...
 ## Workflow de Engenharia
 
 ```
-editar localmente → npm run build → commit → push → deploy automático
+editar localmente → npm run typecheck (frontend e backend) → commit → push
 ```
 
-- **Frontend**: Vercel (via `vercel.json`)
-- **Backend**: Easypanel VPS (via `Dockerfile.backend`)
-- **Scraper**: container Docker separado na VPS
+- **Frontend**: Vercel (via `vercel.json`); publica sozinho no push.
+- **Backend e scraper**: containers do `docker-compose.yml` (`Dockerfile.backend`, `Dockerfile.scraper`) na VPS. O push não publica: rode `docker compose build` e `up` na VPS (roteamento do Traefik: `LEILA.md`).
 
 ---
 
@@ -152,8 +151,7 @@ editar localmente → npm run build → commit → push → deploy automático
 
 ## Regras
 
-1. Sempre ler os arquivos antes de editar
-2. `npm run build` antes de commitar (checar tipos)
+2. `npm run typecheck` antes de commitar (o `build` do frontend é `vite build` e não checa tipos)
 3. Nunca quebrar auth — `authMiddleware` em todas as rotas `/api/*`
 4. Usar `claude-sonnet-4-6` para avaliações, `claude-haiku-4-5-20251001` para tarefas simples
 5. Scraper só roda com proxy ativo quando `NODE_ENV=production`
